@@ -23,7 +23,7 @@ try {
 <div class="content">
     <div class="presentation">
         <div class="poster">
-            <img src="image.php?imageId={$movie->getPosterId()}" alt="">
+            <img src="image.php?imageId={$movie->getPosterId()}&gender=movie" alt="">
         </div>
         <div class="information">
                 <div class="Important">
@@ -44,7 +44,7 @@ HTML);
     foreach ($actors as $line) {
         $appWebPage->appendContent(<<<HTML
         <div class="Actor">
-        <div class="Image" ><a href="Actor-details?actorId={$line->getId()}"><img src="image.php?imageId={$line->getAvatarId()}" alt=""></a></div>
+        <div class="Image" ><a href="Actor-details?actorId={$line->getId()}"><img src="image.php?imageId={$line->getAvatarId()}&gender=actor" alt=""></a></div>
         <div class="Personnal">
         <div class="role" > <a href="Actor-details?actorId={$line->getId()}">{$line->getRole($movieId)}</a></div>
         <div class="Name" ><a href="Actor-details?actorId={$line->getId()}">{$line->getName()}</a></div>
