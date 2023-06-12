@@ -12,11 +12,21 @@ $webpage =new AppWebPage("Films");
 $webpage->appendContent("<div class='content'>");
 foreach ($movies as $elt) {
 
-    $webpage->appendContent("<div class='movie'><div class='movie_image'><a href='movies-details.php?movieId={$elt->getId()}'><img src='image.php?imageId={$elt->getPosterId()}' alt=''></a>
-</div><p><a href='movies-details.php?movieId={$elt->getId()}'>{$webpage->escapeString($elt->getTitle())}</a></p>");
+    $webpage->appendContent(<<<HTML
+        <div class='movie'>
+        <div class='movie_image'>
+            <a href='movies-details.php?movieId={$elt->getId()}'>
+                <img src='image.php?imageId={$elt->getPosterId()}' alt=''>
+            </a>
+        </div>
+            <p><a href='movies-details.php?movieId={$elt->getId()}'>{$webpage->escapeString($elt->getTitle())}</a>
+            </p>
+HTML);
     $webpage->appendContent("</div>");
 
 
 }
-$webpage->appendContent("<footer class='footer'>Dernière modification:{$webpage->getLastModification()}</footer>");
+$webpage->appendContent(<<<HTML
+<footer class='footer'>Dernière modification:{$webpage->getLastModification()}</footer>
+HTML);
 echo $webpage->toHTML();
