@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Database\MyPdo;
-use Exception\EntityNotFoundException;
+use Entity\Exception\EntityNotFoundException;
 
 class ActorMovies
 {
