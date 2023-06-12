@@ -7,26 +7,20 @@ use Entity\Exception\EntityNotFoundException;
 
 class ActorMovies
 {
-    private String $role;
-    private String $jpeg;
     private String $name;
 
-    /**
-     * Accesseur sur l'attribut role de la classe ActorMovies
-     * @return String
-     */
-    public function getRole(): String
-    {
-        return $this->role;
-    }
-    /**
-     * Accesseur sur l'attribut jpeg de la classe ActorMovies
-     * @return String
-     */
-    public function getJpeg(): String
-    {
-        return $this->jpeg;
-    }
+    private String $birthday;
+
+    private String $deathday;
+
+    private String $biography;
+
+    private String $placeOfBirth;
+
+    private int $avatarId;
+
+    private int $id;
+
     /**
      * Accesseur sur l'attribut name de la classe ActorMovies
      * @return String
@@ -35,36 +29,70 @@ class ActorMovies
     {
         return $this->name;
     }
-
     /**
-     *
-     * @param int $actorId
-     * @param int $movieId
-     * @return ActorMovies
+     * Accesseur sur l'attribut birthday de la classe ActorMovies
+     * @return String
      */
-    public static function findById(int $actorId, int $movieId): ActorMovies
+    public function getBirthday(): String
+    {
+        return $this->birthday;
+    }
+    /**
+     * Accesseur sur l'attribut deathday de la classe ActorMovies
+     * @return String
+     */
+    public function getDeathday(): String
+    {
+        return $this->deathday;
+    }
+    /**
+     * Accesseur sur l'attribut biography de la classe ActorMovies
+     * @return String
+     */
+    public function getBiography(): String
+    {
+        return $this->biography;
+    }
+    /**
+     * Accesseur sur l'attribut placeOfBirth de la classe ActorMovies
+     * @return String
+     */
+    public function getPlaceOfBirth(): String
+    {
+        return $this->place;
+    }
+    /**
+     * Accesseur sur l'attribut avatarId de la classe ActorMovies
+     * @return int
+     */
+    public function getAvatarId(): int
+    {
+        return $this->avatarId;
+    }
+    /**
+     * Accesseur sur l'attribut id de la classe ActorMovies
+    * @return int
+    */
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public static function findById(int $id): ActorMovies
     {
         $request = MyPDO::getInstance()->prepare(
             <<<'SQL'
-    SELECT  role,jpeg,name
-    FROM cast c, people p, image i
-    WHERE c.id=p.id
-        AND p.id=i.id
-        AND c.movieId= :movieId
-        AND p.id = :actorId
+    SELECT  *
+    FROM people
+    WHERE id = :idactor
 SQL
         );
-        $request->bindValue(':movieId', $movieId);
-        $request->bindValue(':actorId', $actorId);
+        $request->bindValue(':idactor', $id);
         $request->setFetchMode(PDO::FETCH_CLASS, ActorMovies::class);
         $request->execute();
-        if (($ligne = $request->fetch()) == false) {
-            throw new EntityNotFoundException("L'un des identifiants est invalide");
+        if (!($ligne = $request->fetch())) {
+            throw new EntityNotFoundException("id de l'acteur invalide");
         }
         return $ligne;
     }
-
-
-
-
 }
