@@ -36,6 +36,12 @@ class ActorMovies
         return $this->name;
     }
 
+    /**
+     *
+     * @param int $actorId
+     * @param int $movieId
+     * @return ActorMovies
+     */
     public static function findById(int $actorId, int $movieId): ActorMovies
     {
         $request = MyPDO::getInstance()->prepare(
