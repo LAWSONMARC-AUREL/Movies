@@ -11,7 +11,7 @@ use PDO;
 class ActorMoviesCollection
 {
     /**
-     * permet de renvoyer un tableau des artistes triés par ordre alphabétique
+     * permet de renvoyer un tableau des acteurs ayant joués dans un film donné
      * @return ActorMovies[]
      */
     public static function findAll(int $movieId): array
