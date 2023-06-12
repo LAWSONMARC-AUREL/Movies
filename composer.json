@@ -11,8 +11,11 @@
     "authors": [
         {
             "name": "Benjamin Haas",
-            "email": "benjamin.haas@etudiant.univ-reims.fr"
+            "email": "benjamin.haas@etudiant.univ-reims.fr",
+
         }
     ],
-    "require": {}
+    "require": {
+        "ext-pdo": "*"
+    }
 }
