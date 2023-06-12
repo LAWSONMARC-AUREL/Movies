@@ -14,7 +14,7 @@ class Movie
     private string $title;
     private string $tagline;
     private string $runtime;
-    private string $realeaseDate;
+    private string $releaseDate;
     private string $overview;
     private string $original;
     private string $originalTitle;
@@ -56,9 +56,9 @@ class Movie
     /**
      * @return string
      */
-    public function getRealeaseDate(): string
+    public function getReleaseDate(): string
     {
-        return $this->realeaseDate;
+        return $this->releaseDate;
     }
 
     /**
