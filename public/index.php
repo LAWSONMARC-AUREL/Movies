@@ -20,15 +20,19 @@ foreach ($movies as $elt) {
         <div class='movie_image'>
             <a href='movies-details.php?movieId={$elt->getId()}'>
                 <img src='$poster' alt=''>
+                <p>{$webpage->escapeString($elt->getTitle())}</p>
+
             </a>
-        </div>
-            <p><a href='movies-details.php?movieId={$elt->getId()}'>{$webpage->escapeString($elt->getTitle())}</a>
-            </p>
+        
+         
+            </div>
 HTML);
     $webpage->appendContent("</div>");
 
 
 }
+$webpage->appendContent("</div>");
+$webpage->appendCssUrl("css/style1.css");
 $webpage->appendContent(<<<HTML
 <footer class='footer'>Dernière modification:{$webpage->getLastModification()}</footer>
 HTML);
