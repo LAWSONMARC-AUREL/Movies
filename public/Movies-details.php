@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 
+use Entity\Collection\ActorMoviesCollection;
 use Entity\Exception\EntityNotFoundException;
 use Entity\Movie;
 use Exception\ParameterException;
@@ -32,8 +33,15 @@ try {
             
         </div>
     </div>
-</div>
+
 HTML);
+    $actors=ActorMoviesCollection::findAll($movieId);
+    $appWebPage->appendContent("<div class='Actors'>");
+    foreach ($actors as $line) {
+        $appWebPage->appendContent(<<<HTML
+        <div class="Image" ></div>
+HTML);
+    }
     echo $appWebPage->toHTML();
 } catch (ParameterException) {
     http_response_code(400);
