@@ -27,9 +27,7 @@ body{
     display: flex;
     flex-flow: row wrap;
     overflow-y: auto;
-    text-overflow: ellipsis;
-    flex: 1;
-    justify-content: center;
+    justify-content: space-evenly;
 }
 .movie{
     display: flex;
@@ -52,6 +50,7 @@ a{
 }
 
 footer{
-
+    color: greenyellow;
     text-align: center;
+    font-size: x-large;
 }

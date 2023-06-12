@@ -13,7 +13,6 @@ $webpage->appendContent("<div class='content'>");
 foreach ($movies as $elt) {
 
     $webpage->appendContent(<<<HTML
-        <div class='movie'>
         <div class='movie_image'>
             <a href='movies-details.php?movieId={$elt->getId()}'>
                 <img src='image.php?imageId={$elt->getPosterId()}&gender=movie' alt=''>
@@ -24,7 +23,6 @@ foreach ($movies as $elt) {
          
             </div>
 HTML);
-    $webpage->appendContent("</div>");
 
 
 }
