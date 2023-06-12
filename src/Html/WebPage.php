@@ -3,14 +3,15 @@
 declare(strict_types=1);
 
 namespace Html ;
+
 use Html\StringEscaper;
+
 class WebPage
 {
+    use StringEscaper;
     protected String $head = "";
     protected String $title = "";
     protected String $body = "";
-
-    use StringEscaper;
 
     /**
      * Constructeur de la classe WebPage permet d'initialiser le titre

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Html;
@@ -10,17 +11,18 @@ trait StringEscaper
      * @param String $chaine
      * @return String
      */
-    public  function escapeString(?String $chaine): ?String
+    public function escapeString(?String $chaine): ?String
     {
-        if ($chaine==null){
+        if ($chaine==null) {
             return '';
         }
         return htmlspecialchars($chaine, ENT_QUOTES|ENT_HTML5);
     }
 
-    public function stripTagsAndTrim(?String $text):String{
+    public function stripTagsAndTrim(?String $text): String
+    {
 
-        if ($text==null){
+        if ($text==null) {
             return '';
         }
 
