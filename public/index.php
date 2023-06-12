@@ -11,12 +11,15 @@ $webpage =new AppWebPage("Films");
 
 $webpage->appendContent("<div class='content'>");
 foreach ($movies as $elt) {
-
+    $poster="image.php?imageId=".$elt->getPosterId();
+    if($elt->getPosterId()== null) {
+        $poster="img/movie.png";
+    }
     $webpage->appendContent(<<<HTML
         <div class='movie'>
         <div class='movie_image'>
             <a href='movies-details.php?movieId={$elt->getId()}'>
-                <img src='image.php?imageId={$elt->getPosterId()}' alt=''>
+                <img src='$poster' alt=''>
             </a>
         </div>
             <p><a href='movies-details.php?movieId={$elt->getId()}'>{$webpage->escapeString($elt->getTitle())}</a>
