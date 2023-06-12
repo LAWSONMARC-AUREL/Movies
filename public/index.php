@@ -12,7 +12,7 @@ $webpage =new AppWebPage("Films");
 $webpage->appendContent("<div class='content'>");
 foreach ($movies as $elt) {
 
-    $webpage->appendContent("<div class='movie'><div class='movie_image'><img src='image.php?imageId={$elt->getPosterId()}'><a href='movies-details.php?movieId={$elt->getId()}'></a></img>
+    $webpage->appendContent("<div class='movie'><div class='movie_image'><a href='movies-details.php?movieId={$elt->getId()}'><img src='image.php?imageId={$elt->getPosterId()}' alt=''></a>
 </div><p><a href='movies-details.php?movieId={$elt->getId()}'>{$webpage->escapeString($elt->getTitle())}</a></p>");
     $webpage->appendContent("</div>");
 
