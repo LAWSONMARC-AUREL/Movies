@@ -2,22 +2,25 @@
 
 declare(strict_types=1);
 
+namespace Entity;
+
 use Database\MyPdo;
 use Entity\Exception\EntityNotFoundException;
+use PDO;
 
 class ActorMovies
 {
     private String $name;
 
-    private String $birthday;
+    private ?String $birthday;
 
-    private String $deathday;
+    private ?String $deathday;
 
     private String $biography;
 
     private String $placeOfBirth;
 
-    private int $avatarId;
+    private ?int $avatarId;
 
     private int $id;
 
@@ -33,7 +36,7 @@ class ActorMovies
      * Accesseur sur l'attribut birthday de la classe ActorMovies
      * @return String
      */
-    public function getBirthday(): String
+    public function getBirthday(): ?String
     {
         return $this->birthday;
     }
@@ -41,7 +44,7 @@ class ActorMovies
      * Accesseur sur l'attribut deathday de la classe ActorMovies
      * @return String
      */
-    public function getDeathday(): String
+    public function getDeathday(): ?String
     {
         return $this->deathday;
     }
@@ -65,7 +68,7 @@ class ActorMovies
      * Accesseur sur l'attribut avatarId de la classe ActorMovies
      * @return int
      */
-    public function getAvatarId(): int
+    public function getAvatarId(): ?int
     {
         return $this->avatarId;
     }
@@ -94,5 +97,25 @@ SQL
             throw new EntityNotFoundException("id de l'acteur invalide");
         }
         return $ligne;
+    }
+
+    public function getRole(int $movieId): String
+    {
+        $request = MyPDO::getInstance()->prepare(
+            <<<'SQL'
+    SELECT  role
+    FROM cast
+    WHERE movieId= :movieId
+        AND peopleId= :peopleId
+SQL
+        );
+        $request->bindValue(':movieId', $movieId);
+        $request->bindValue(':peopleId', $this->id);
+        $request->setFetchMode(PDO::FETCH_ASSOC);
+        $request->execute();
+        if (!($ligne = $request->fetch())) {
+            throw new EntityNotFoundException("id de l'acteur invalide");
+        }
+        return $ligne['role'];
     }
 }
