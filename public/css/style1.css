@@ -1,0 +1,57 @@
+html{
+    height:100%;
+}
+.header{
+    display: flex;
+    justify-content: center;
+}
+h1{
+
+    color: greenyellow;
+}
+body{
+    height: 90%;
+    flex-direction:column ;
+    display: flex;
+
+
+
+
+}
+.footer {
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    display: flex;
+    flex-flow: row wrap;
+    overflow-y: auto;
+    text-overflow: ellipsis;
+    flex: 1;
+    justify-content: center;
+}
+.movie{
+    display: flex;
+    flex-direction: column;
+
+
+
+}
+
+.movie_image{
+    display: flex;
+    flex-direction: column;
+    max-width: 240px;
+}
+a{
+    display: flex;
+    flex-direction: column;
+
+
+}
+
+footer{
+
+    text-align: center;
+}

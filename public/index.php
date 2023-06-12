@@ -11,24 +11,25 @@ $webpage =new AppWebPage("Films");
 
 $webpage->appendContent("<div class='content'>");
 foreach ($movies as $elt) {
-    $poster="image.php?imageId=".$elt->getPosterId();
-    if($elt->getPosterId()== null) {
-        $poster="img/movie.png";
-    }
+
     $webpage->appendContent(<<<HTML
         <div class='movie'>
         <div class='movie_image'>
             <a href='movies-details.php?movieId={$elt->getId()}'>
-                <img src='$poster' alt=''>
+                <img src='image.php?imageId={$elt->getPosterId()}&gender=movie' alt=''>
+                <p>{$webpage->escapeString($elt->getTitle())}</p>
+
             </a>
-        </div>
-            <p><a href='movies-details.php?movieId={$elt->getId()}'>{$webpage->escapeString($elt->getTitle())}</a>
-            </p>
+        
+         
+            </div>
 HTML);
     $webpage->appendContent("</div>");
 
 
 }
+$webpage->appendContent("</div>");
+$webpage->appendCssUrl("css/style1.css");
 $webpage->appendContent(<<<HTML
 <footer class='footer'>Dernière modification:{$webpage->getLastModification()}</footer>
 HTML);
