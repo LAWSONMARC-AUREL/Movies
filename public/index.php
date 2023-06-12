@@ -16,7 +16,7 @@ foreach ($movies as $elt) {
         <div class='movie'>
         <div class='movie_image'>
             <a href='movies-details.php?movieId={$elt->getId()}'>
-                <img src='image.php?imageId={$elt->getPosterId()}' alt=''>
+                <img src='image.php?imageId={$elt->getPosterId()}&gender=movie' alt=''>
                 <p>{$webpage->escapeString($elt->getTitle())}</p>
 
             </a>
