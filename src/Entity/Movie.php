@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace Entity;
 
+use Database\MyPdo;
+use Entity\Exception\EntityNotFoundException;
+use PDO;
+
 class Movie
 {
     private int|null $id;
     private string $title;
     private string $tagline;
     private string $runtime;
-    private string $realeaseDate;
+    private string $releaseDate;
     private string $overview;
     private string $original;
     private string $originalTitle;
@@ -52,9 +56,9 @@ class Movie
     /**
      * @return string
      */
-    public function getRealeaseDate(): string
+    public function getReleaseDate(): string
     {
-        return $this->realeaseDate;
+        return $this->releaseDate;
     }
 
     /**
@@ -97,6 +101,28 @@ class Movie
         return $this->posterId;
     }
 
+    /**
+     * Renvoie un film précis à l'aide de son id ou EntityNotFoundException
+     * @param int $id
+     * @return Movie
+     */
+    public static function findById(int $id): Movie //throws EntityNotFoundException
+    {
+        $request = MyPDO::getInstance()->prepare(
+            <<<'SQL'
+    SELECT  *
+    FROM movie
+    WHERE id = :idMovie
+SQL
+        );
+        $request->bindValue(':idMovie', $id);
+        $request->setFetchMode(PDO::FETCH_CLASS, Movie::class);
+        $request->execute();
+        if (!($ligne = $request->fetch())) {
+            throw new EntityNotFoundException("id du film invalide");
+        }
+        return $ligne;
+    }
 
 
 
