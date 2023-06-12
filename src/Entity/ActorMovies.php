@@ -20,7 +20,7 @@ class ActorMovies
 
     private String $placeOfBirth;
 
-    private int $avatarId;
+    private ?int $avatarId;
 
     private int $id;
 
@@ -36,7 +36,7 @@ class ActorMovies
      * Accesseur sur l'attribut birthday de la classe ActorMovies
      * @return String
      */
-    public function getBirthday(): String
+    public function getBirthday(): ?String
     {
         return $this->birthday;
     }
@@ -44,7 +44,7 @@ class ActorMovies
      * Accesseur sur l'attribut deathday de la classe ActorMovies
      * @return String
      */
-    public function getDeathday(): String
+    public function getDeathday(): ?String
     {
         return $this->deathday;
     }
@@ -68,7 +68,7 @@ class ActorMovies
      * Accesseur sur l'attribut avatarId de la classe ActorMovies
      * @return int
      */
-    public function getAvatarId(): int
+    public function getAvatarId(): ?int
     {
         return $this->avatarId;
     }

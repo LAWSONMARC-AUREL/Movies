@@ -26,13 +26,16 @@ try {
             <img src="image.php?imageId={$movie->getPosterId()}" alt="">
         </div>
         <div class="information">
-            <div class="Title">{$movie->getTitle()}</div>
-            <div class="date">{$movie->getReleaseDate()}</div>
+                <div class="Important">
+                <div class="Title">{$movie->getTitle()}</div>
+                <div class="date">{$movie->getReleaseDate()}</div>
+                </div>
             <div class="Original">{$movie->getOriginalTitle()}</div>
             <div class="Slogan">{$movie->getTagline()}</div>
             <div class="Resume">{$movie->getOverview()}</div>
             
         </div>
+    </div>
     </div>
 
 HTML);
@@ -40,14 +43,19 @@ HTML);
     $appWebPage->appendContent("<div class='Actors'>");
     foreach ($actors as $line) {
         $appWebPage->appendContent(<<<HTML
+        <div class="Actor">
         <div class="Image" ><a href="Actor-details?actorId={$line->getId()}"><img src="image.php?imageId={$line->getAvatarId()}" alt=""></a></div>
+        <div class="Personnal">
         <div class="role" > <a href="Actor-details?actorId={$line->getId()}">{$line->getRole($movieId)}</a></div>
         <div class="Name" ><a href="Actor-details?actorId={$line->getId()}">{$line->getName()}</a></div>
-        </div></div>
-        <div class="footer">{$appWebPage->getLastModification()}</div>
+        </div>
+        </div>
+        
 HTML);
 
     }
+    $appWebPage->appendContent("</div></div><footer class='footer'>Dernière modification:{$appWebPage->getLastModification()}</footer>");
+    $appWebPage->appendCssUrl("/css/Actors-Movies-css.css");
     echo $appWebPage->toHTML();
 } catch (ParameterException) {
     http_response_code(400);
