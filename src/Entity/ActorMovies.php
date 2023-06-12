@@ -1,10 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
 namespace Entity;
+
 use Database\MyPdo;
 use Entity\Exception\EntityNotFoundException;
-
+use PDO;
 
 class ActorMovies
 {
@@ -95,5 +97,25 @@ SQL
             throw new EntityNotFoundException("id de l'acteur invalide");
         }
         return $ligne;
+    }
+
+    public function getRole(int $movieId): String
+    {
+        $request = MyPDO::getInstance()->prepare(
+            <<<'SQL'
+    SELECT  role
+    FROM cast
+    WHERE movieId= :movieId
+        AND peopleId= :peopleId
+SQL
+        );
+        $request->bindValue(':movieId', $movieId);
+        $request->bindValue(':peopleId', $this->id);
+        $request->setFetchMode(PDO::FETCH_ASSOC);
+        $request->execute();
+        if (!($ligne = $request->fetch())) {
+            throw new EntityNotFoundException("id de l'acteur invalide");
+        }
+        return $ligne['role'];
     }
 }
