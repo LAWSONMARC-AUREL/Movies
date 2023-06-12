@@ -39,14 +39,19 @@ HTML);
     $appWebPage->appendContent("<div class='Actors'>");
     foreach ($actors as $line) {
         $appWebPage->appendContent(<<<HTML
-        <div class="Image" ></div>
+        
+        <div class="Name" >{$line->getName()}</div>
+        </div></div>
+        <div class="footer">{$appWebPage->getLastModification()}</div>
 HTML);
+        // <div class="Image" >{Image::findById($line->getAvatarId()}</div>
+        //        <div class="role" > {$line->getRole($movieId)}</div>
     }
     echo $appWebPage->toHTML();
 } catch (ParameterException) {
     http_response_code(400);
-} catch (EntityNotFoundException) {
+}/* catch (EntityNotFoundException) {
     http_response_code(404);
 } catch (Exception) {
     http_response_code(500);
-}
+} */

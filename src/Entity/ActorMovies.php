@@ -1,17 +1,18 @@
 <?php
 
 declare(strict_types=1);
-
+namespace Entity;
 use Database\MyPdo;
 use Entity\Exception\EntityNotFoundException;
+
 
 class ActorMovies
 {
     private String $name;
 
-    private String $birthday;
+    private ?String $birthday;
 
-    private String $deathday;
+    private ?String $deathday;
 
     private String $biography;
 
