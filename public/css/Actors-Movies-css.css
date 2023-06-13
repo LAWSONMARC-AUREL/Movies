@@ -78,3 +78,14 @@ h1{
     margin : 5px;
 }
 
+a {
+    text-decoration: none;
+}
+
+a:link{
+    color:black;
+}
+
+a:visited{
+    color:blue;
+}
