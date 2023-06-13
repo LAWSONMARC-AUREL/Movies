@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Html\Form;
 
-use Entity\Artist;
 use Entity\Movie;
 use Exception\ParameterException;
 use Html\StringEscaper;
@@ -48,7 +47,7 @@ class MoviesForm
         </label>
         
         <label for="id">
-        <input name="id" type="hidden" value="{$this->getMovie()?->getId()}" required>
+        <input name="id" type="hidden" value="{$this->getMovie()?->getId()}" >
         </label>
         
         <label for="originalLanguage">
@@ -93,5 +92,82 @@ class MoviesForm
         
         HTML
         );
+    }
+
+    /**
+     * Méthode permettant de créer une entité à partir des éléments contenus dans le query string
+     * @throws ParameterException
+     */
+    public function setEntityFromQueryString(): void //throws ParameterException
+    {
+        if (isset($_POST['id']) && ctype_digit($_POST['id' ])) {
+            $id=(int)$_POST['id'];
+        } else {
+            $id=null;
+        }
+
+        if (isset($_POST['posterId']) && ctype_digit($_POST['posterId' ])) {
+            $posterId=(int)$_POST['posterId'];
+        } else {
+            $posterId=null;
+        }
+
+        if (isset($_POST['title']) && !($_POST['title'] == null)) {
+
+            $title=$this->stripTagsAndTrim($_POST['title']);
+
+        } else {
+            throw new ParameterException('Titre pas defini');
+        }
+        if (isset($_POST['originalLanguage']) && !($_POST['originalLanguage'] == null)) {
+
+            $originalLanguage=$this->stripTagsAndTrim($_POST['originalLanguage']);
+
+        } else {
+            throw new ParameterException('OriginalLanguage pas defini');
+        }
+
+        if (isset($_POST['originalTitle']) && !($_POST['originalTitle'] == null)) {
+
+            $originalTitle=$this->stripTagsAndTrim($_POST['originalTitle']);
+
+        } else {
+            throw new ParameterException('OriginalTitle pas defini');
+        }
+
+        if (isset($_POST['overview']) && !($_POST['overview'] == null)) {
+
+            $overview=$this->stripTagsAndTrim($_POST['overview']);
+
+        } else {
+            throw new ParameterException('Overview pas defini');
+        }
+
+        if (isset($_POST['releaseDate']) && !($_POST['releaseDate'] == null)) {
+
+            $releaseDate=$this->stripTagsAndTrim($_POST['releaseDate']);
+
+        } else {
+            throw new ParameterException('ReleaseDate pas defini');
+        }
+
+        if (isset($_POST['runtime']) && !($_POST['runtime'] == null)) {
+
+            $runtime=$this->stripTagsAndTrim($_POST['runtime']);
+
+        } else {
+            throw new ParameterException('Runtime pas defini');
+        }
+
+        if (isset($_POST['tagline']) && !($_POST['tagline'] == null)) {
+
+            $tagline=$this->stripTagsAndTrim($_POST['tagline']);
+
+        } else {
+            throw new ParameterException('Tagline pas defini');
+        }
+
+        $mov=Movie::create($title, $tagline, $runtime, $releaseDate, $overview, $originalTitle, $originalLanguage, $posterId, $id);
+        $this->movie=$mov;
     }
 }
