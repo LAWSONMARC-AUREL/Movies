@@ -34,7 +34,7 @@ try {
             <div class="Slogan">{$appWebPage->escapeString($movie->getTagline())}</div>
             <div class="Resume">{$appWebPage->escapeString($movie->getOverview())}</div>
             
-        </div>
+        
     </div>
     </div>
 
@@ -54,8 +54,15 @@ HTML);
 HTML);
 
     }
-    $appWebPage->appendContent("</div></div><footer class='footer'>Dernière modification:{$appWebPage->getLastModification()}</footer>");
+    $appWebPage->appendContent("</div></div></div><footer class='footer'>Dernière modification:{$appWebPage->getLastModification()}</footer>");
     $appWebPage->appendCssUrl("/css/Actors-Movies-css.css");
+    $appWebPage->appendCss(<<<CSS
+html{
+background-image: url("image.php?imageId={$movie->getPosterId()}&gender=movie");
+background-size: cover;
+}
+
+CSS);
     echo $appWebPage->toHTML();
 } catch (ParameterException) {
     http_response_code(400);
