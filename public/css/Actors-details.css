@@ -83,3 +83,20 @@ a:link{
 .avatarid{
     border-radius: 42px 42px 42px 42px;
 }
+
+
+
+@media screen and (min-width: 1000px){
+    body{
+        width: 1000px;
+    }
+    html{
+        display: flex;
+        justify-content: center;
+    }
+
+}
+
+@media screen and {
+
+}
