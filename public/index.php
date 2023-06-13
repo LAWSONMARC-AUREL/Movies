@@ -9,10 +9,11 @@ use Entity\Collection;
 $movies=Collection\MovieCollection::findAll();
 $webpage =new AppWebPage("Films");
 
-$webpage->appendContent("<div class='content'>");
+$webpage->appendContent("<a class='insert' href='admin/movies-form.php'><div class='add'>Add new movie</div></a><div class='content'>");
 foreach ($movies as $elt) {
 
     $webpage->appendContent(<<<HTML
+        
         <div class='movie'>
         <a href='movies-details.php?movieId={$elt->getId()}'>
         <div class='movie_image'>

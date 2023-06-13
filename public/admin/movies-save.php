@@ -13,6 +13,7 @@ try {
     header('Location: /', response_code:302);
 } catch (ParameterException) {
     http_response_code(400);
-} catch (Exception) {
+} catch (Exception $e) {
+    echo $e->getMessage();
     http_response_code(500);
 }

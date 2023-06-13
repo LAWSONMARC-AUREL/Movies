@@ -237,7 +237,7 @@ SQL
 
     }
 
-    public static function create(String $title, String $tagline, String $runtime, String $releaseDate, String $overview, String $originaltitle, String $originalLanguage, int $posterId, ?int $id=null): Movie
+    public static function create(String $title, String $tagline, String $runtime, String $releaseDate, String $overview, String $originaltitle, String $originalLanguage, ?int $posterId, ?int $id=null): Movie
     {
         $mov=new Movie();
         $mov->setId($id);

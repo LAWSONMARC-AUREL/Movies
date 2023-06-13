@@ -42,8 +42,11 @@ class MoviesForm
             <<<HTML
         <form name="formulaire html" method="post" action=$action>
         <label for="title">
-        Title 
+        
+        Title
+        
         <input name="title" type="text"  value="{$this->escapeString($this->getMovie()?->getTitle())}" required >
+        
         </label>
         
         <label for="id">
@@ -51,11 +54,13 @@ class MoviesForm
         </label>
         
         <label for="originalLanguage">
+        
         OriginalLanguage
         <input name="originalLanguage" type="text" value="{$this->getMovie()?->getOriginalLanguage()}" required>
         </label>
         
         <label for="originalTitle">
+        
         OriginalTitle
         <input name="originalTitle" type="text" value="{$this->getMovie()?->getOriginalTitle()}" required>
         </label>
@@ -72,7 +77,7 @@ class MoviesForm
         
         <label for="runtime">
         Runtime
-        <input name="runtime" type="text" value="{$this->getMovie()?->getRuntime()}" required>
+        <td><input name="runtime" type="text" value="{$this->getMovie()?->getRuntime()}" required>
         </label>
         
         <label for="tagline">
@@ -88,6 +93,7 @@ class MoviesForm
         
         
         <button type="submit">Envoyer</button>  
+        </table>
         </form>
         
         HTML

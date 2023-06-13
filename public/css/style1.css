@@ -80,5 +80,11 @@ footer{
     font-size: x-large;
 }
 
+.insert{
+    text-align: center;
+    margin:15px;
+}
 
-
+.add{
+    color: greenyellow;
+}
