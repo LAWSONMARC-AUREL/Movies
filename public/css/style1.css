@@ -21,10 +21,7 @@ body{
 
 
 }
-.footer {
-    display: flex;
-    flex-direction: column;
-}
+
 
 .content {
     display: flex;
@@ -75,6 +72,8 @@ a:link{
 
 }
 footer{
+    display: flex;
+    flex-direction: column;
     color: greenyellow;
     text-align: center;
     font-size: x-large;
