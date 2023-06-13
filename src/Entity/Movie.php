@@ -16,10 +16,9 @@ class Movie
     private string $runtime;
     private string $releaseDate;
     private string $overview;
-    private string $original;
     private string $originalTitle;
     private string $originalLanguage;
-    private int $posterId;
+    private ?int $posterId;
 
     /**
      * Accesseur sur l'attribut id de la classe Movie
@@ -75,14 +74,6 @@ class Movie
         return $this->overview;
     }
 
-    /**
-     * Accesseur sur l'attribut original de la classe Movie
-     * @return string
-     */
-    public function getOriginal(): string
-    {
-        return $this->original;
-    }
 
     /**
      * Accesseur sur l'attribut originaltitle de la classe Movie
@@ -104,9 +95,9 @@ class Movie
 
     /**
      * Accesseur sur l'attribut posterid de la classe Movie
-     * @return int
+     * @return ?int
      */
-    public function getPosterId(): int
+    public function getPosterId(): ?int
     {
         return $this->posterId;
     }
@@ -170,16 +161,7 @@ class Movie
         $this->overview = $overview;
         return $this;
     }
-    /**
-     * Modificateur de l'attribut original de la classe Movie
-     * @param string $original
-     * @return Movie
-     */
-    public function setOriginal(string $original): Movie
-    {
-        $this->original = $original;
-        return $this;
-    }
+
     /**
      * Modificateur de l'attribut originalTitle de la classe Movie
      * @param string $originalTitle
@@ -202,10 +184,10 @@ class Movie
     }
     /**
      * Modificateur de l'attribut posterid de la classe Movie
-     * @param int $posterId
+     * @param ?int $posterId
      * @return Movie
      */
-    public function setPosterId(int $posterId): Movie
+    public function setPosterId(?int $posterId): Movie
     {
         $this->posterId = $posterId;
         return $this;
@@ -255,7 +237,7 @@ SQL
 
     }
 
-    public static function create(String $title, String $tagline, String $runtime, String $releaseDate, String $overview, String $original, String $originaltitle, String $originalLanguage, int $posterId, ?int $id=null): Movie
+    public static function create(String $title, String $tagline, String $runtime, String $releaseDate, String $overview, String $originaltitle, String $originalLanguage, int $posterId, ?int $id=null): Movie
     {
         $mov=new Movie();
         $mov->setId($id);
@@ -264,15 +246,61 @@ SQL
         $mov->setRuntime($runtime);
         $mov->setReleaseDate($releaseDate);
         $mov->setOverview($overview);
-        $mov->setOriginal($original);
         $mov->setOriginalTitle($originaltitle);
         $mov->setOriginalLanguage($originalLanguage);
         $mov->setPosterId($posterId);
         return $mov;
     }
 
+    protected function update(): Movie
+    {
+        return $this;
+    }
+
+    protected function insert(): Movie
+    {
+        if ($this->posterId==null) {
+            $request = MyPDO::getInstance()->prepare(
+                <<<'SQL'
+            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title,id)
+            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title,:id)
+SQL
+            );
+        } else {
+            $request = MyPDO::getInstance()->prepare(
+                <<<'SQL'
+            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title,id,posterId)
+            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title,:id,:posterId)
+SQL
+            );
+            $request->bindValue(':posterId', $this->getPosterId());
+        }
+
+
+        $request->bindValue(':originalLanguage', $this->getOriginalLanguage());
+        $request->bindValue(':originalTitle', $this->getOriginalTitle());
+        $request->bindValue(':overview', $this->getOverview());
+        $request->bindValue(':releaseDate', $this->getReleaseDate());
+        $request->bindValue(':runtime', $this->getRuntime());
+        $request->bindValue(':tagline', $this->getTagline());
+        $request->bindValue(':title', $this->getTitle());
+        $request->bindValue(':id', $this->getId());
+        $request->execute();
+        $this->setId((int)MYPDO::getInstance()->lastInsertId());
+
+        return $this;
+    }
 
 
 
+    public function save(): Movie
+    {
+        if ($this->getId() == null) {
+            $this->insert();
+        } else {
+            $this->update();
+        }
+        return $this;
+    }
 
 }
