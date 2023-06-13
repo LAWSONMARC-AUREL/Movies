@@ -28,6 +28,7 @@ try {
                     <div class="Title">{$appWebPage->escapeString($act->getName())}</div>
                     <div class="date">
                         <p>{$appWebPage->escapeString($act->getBirthday())}</p>
+                        <p>&nbsp;-&nbsp;</p>
                         <p>{$appWebPage->escapeString($death)}</p>
                     </div>
                     <div class="bio">{$appWebPage->escapeString($act->getBiography())}</div>
@@ -58,6 +59,7 @@ HTML);
 HTML);
     }
     $appWebPage->appendContent("</div>");
+    $appWebPage->appendContent("<footer class='footer'>Dernière modification:{$appWebPage->getLastModification()}</footer>");
     echo $appWebPage->toHTML();
 } catch (ParameterException) {
     http_response_code(400);
