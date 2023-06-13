@@ -18,7 +18,7 @@ class ActorMovies
 
     private String $biography;
 
-    private String $placeOfBirth;
+    private ?String $placeOfBirth;
 
     private ?int $avatarId;
 
@@ -60,9 +60,9 @@ class ActorMovies
      * Accesseur sur l'attribut placeOfBirth de la classe ActorMovies
      * @return String
      */
-    public function getPlaceOfBirth(): String
+    public function getPlaceOfBirth(): ?String
     {
-        return $this->place;
+        return $this->placeOfBirth;
     }
     /**
      * Accesseur sur l'attribut avatarId de la classe ActorMovies
