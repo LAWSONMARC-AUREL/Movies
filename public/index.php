@@ -33,6 +33,7 @@ $webpage->appendContent(<<<FORM
 <form name='formgender' method="post" action="index.php"> 
     <label for="gen">Gender</label>
     <select name="gender" >
+    <option value="Aucun">Annuler les filtres</option>
 FORM);
 
 $genders=Collection\GenderMoviesCollection::findAll();
