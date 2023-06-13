@@ -250,6 +250,29 @@ SQL
         return $this;
     }
 
+    private function __construct()
+    {
+
+    }
+
+    public static function create(String $title, String $tagline, String $runtime, String $releaseDate, String $overview, String $original, String $originaltitle, String $originalLanguage, int $posterId, ?int $id=null): Movie
+    {
+        $mov=new Movie();
+        $mov->setId($id);
+        $mov->setTitle($title);
+        $mov->setTagline($tagline);
+        $mov->setRuntime($runtime);
+        $mov->setReleaseDate($releaseDate);
+        $mov->setOverview($overview);
+        $mov->setOriginal($original);
+        $mov->setOriginalTitle($originaltitle);
+        $mov->setOriginalLanguage($originalLanguage);
+        $mov->setPosterId($posterId);
+        return $mov;
+    }
+
+
+
 
 
 }
