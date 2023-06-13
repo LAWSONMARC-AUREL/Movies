@@ -20,6 +20,11 @@ try {
     $appWebPage->setTitle("Films - {$appWebPage->escapeString($movie->getTitle())}");
 
     $appWebPage->appendContent(<<<HTML
+<div class="buttons">
+        <a href="/"><div class="accueil">Home</div></a>
+        <a href="Update"><div class="Update">Update</div></a>
+        <a href="Insert"><div class="Delete">Delete</div></a>
+</div>
 <div class="content">
     <div class="presentation">
         <div class="poster">
@@ -37,17 +42,20 @@ try {
         
     </div>
     </div>
-
+    
 HTML);
     $actors=ActorMoviesCollection::findAll($movieId);
     $appWebPage->appendContent("<div class='Actors'>");
     foreach ($actors as $line) {
         $appWebPage->appendContent(<<<HTML
         <div class="Actor">
-        <div class="Image" ><a href="Actor-details.php?actorId={$line->getId()}"><img src="image.php?imageId={$line->getAvatarId()}&gender=actor" alt=""></a></div>
+
+        <a href="Actor-details.php?actorId={$line->getId() }" class="Image"><img src="image.php?imageId={$line->getAvatarId()}&gender=actor" alt=""></a>
         <div class="Personnal">
-        <div class="role" > <a href="Actor-details.php?actorId={$line->getId()}">{$appWebPage->escapeString($line->getRole($movieId))}</a></div>
-        <div class="Name" ><a href="Actor-details.php?actorId={$line->getId()}">{$appWebPage->escapeString($line->getName())}</a></div>
+         <a href="Actor-details.php?actorId={$line->getId()}" class="role">{$appWebPage->escapeString($line->getRole($movieId))}</a>
+        <a href="Actor-details.php?actorId={$line->getId()}" class="Name">{$appWebPage->escapeString($line->getName())}</a>
+
+        
         </div>
         </div>
         
