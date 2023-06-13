@@ -3,14 +3,34 @@
 declare(strict_types=1);
 
 use Database\MyPdo;
+use Entity\Exception\EntityNotFoundException;
+use Exception\ParameterException;
 use Html\AppWebPage;
 use Entity\Collection;
 
-$movies=Collection\MovieCollection::findAll();
+try {
+    if ((isset($_POST['gender'])) && (ctype_digit($_POST['gender']))) {
+        $movies=Collection\GenderMoviesCollection::findAllMoviesByGender((int)$_POST['gender']);
+    } else {
+        $movies=Collection\MovieCollection::findAll();
+    }
+
+} catch (ParameterException) {
+    http_response_code(400);
+    exit();
+} catch (EntityNotFoundException) {
+    http_response_code(404);
+    exit();
+} catch (Exception) {
+    http_response_code(500);
+    exit();
+}
+
+
 $webpage =new AppWebPage("Films");
 $webpage->appendContent(<<<FORM
 <div class="buttons">
-<form name='formgender' action=""> 
+<form name='formgender' method="post" action="index.php"> 
     <label for="gen">Gender</label>
     <select name="gender" >
 FORM);
@@ -18,7 +38,7 @@ FORM);
 $genders=Collection\GenderMoviesCollection::findAll();
 foreach ($genders as $line) {
     $webpage->appendContent(<<<OPTION
-<option value="{$line->getName()}">{$line->getName()}</option>
+<option value="{$line->getId()}">{$line->getName()}</option>
 OPTION);
 }
 $webpage->appendContent("</select><button type='submit'>Envoyer</button></form> ");
