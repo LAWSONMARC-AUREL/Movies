@@ -8,6 +8,7 @@ use Html\AppWebPage;
 
 try {
     $appWebPage = new AppWebPage();
+    $appWebPage->appendCssUrl("css/Actors-details.css");
     if (!(isset($_GET['actorId'])) || !ctype_digit($_GET['actorId'])) {
         throw new ParameterException("Paramètre incorrect");
     }
@@ -21,7 +22,7 @@ try {
     <div class='content'>
         <div class='presentation'>
             <div class="avatar">
-            <img src="image.php?imageId={$act->getAvatarId()}&gender=actor" alt=''>
+            <img class="avatarid" src="image.php?imageId={$act->getAvatarId()}&gender=actor" alt=''>
             </div>
             <div class='Infrormation'>
                 <div class="Important">
@@ -41,10 +42,10 @@ HTML);
     $appWebPage->appendContent("<div class='movies'>");
     foreach($tab as $elt) {
         $appWebPage->appendContent(<<<HTML
-        <div class="movie">
-            <a href="Movies-details.php?movieId={$elt->getId()}">
+        
+            <a class="movie" href="Movies-details.php?movieId={$elt->getId()}">
             <div class="poster">
-                <img src="image.php?imageId={$elt->getPosterId()}">
+                <img class="photo" src="image.php?imageId={$elt->getPosterId()}">
              </div> 
              <div class="info">
                 <div class="inf_movie">
@@ -55,9 +56,10 @@ HTML);
             </div>
             
             </a>  
-        </div>
+        
 HTML);
     }
+    $appWebPage->appendContent("</div>");
     $appWebPage->appendContent("</div>");
     $appWebPage->appendContent("<footer class='footer'>Dernière modification:{$appWebPage->getLastModification()}</footer>");
     echo $appWebPage->toHTML();
