@@ -44,10 +44,10 @@ HTML);
     foreach ($actors as $line) {
         $appWebPage->appendContent(<<<HTML
         <div class="Actor">
-        <div class="Image" ><a href="Actor-details?actorId={$line->getId()}"><img src="image.php?imageId={$line->getAvatarId()}&gender=actor" alt=""></a></div>
+        <div class="Image" ><a href="Actor-details.php?actorId={$line->getId()}"><img src="image.php?imageId={$line->getAvatarId()}&gender=actor" alt=""></a></div>
         <div class="Personnal">
-        <div class="role" > <a href="Actor-details?actorId={$line->getId()}">{$appWebPage->escapeString($line->getRole($movieId))}</a></div>
-        <div class="Name" ><a href="Actor-details?actorId={$line->getId()}">{$appWebPage->escapeString($line->getName())}</a></div>
+        <div class="role" > <a href="Actor-details.php?actorId={$line->getId()}">{$appWebPage->escapeString($line->getRole($movieId))}</a></div>
+        <div class="Name" ><a href="Actor-details.php?actorId={$line->getId()}">{$appWebPage->escapeString($line->getName())}</a></div>
         </div>
         </div>
         

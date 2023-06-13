@@ -31,12 +31,10 @@ SQL
     {
         $request=MyPdo::getInstance()->prepare(
             <<<SQL
-                SELECT p.id,name,role,title
-                FROM people p,cast c, movie m
-                WHERE p.id=c.peopleId
-                AND c.movieID=m.movieId
-                and p.id=:PeopleId
-                
+                SELECT m.id,title,tagline,runtime,releaseDate,overview,originalTitle,originalLanguage,posterId
+                FROM cast c, movie m
+                WHERE c.peopleId=:PeopleId
+                AND c.movieID = m.id
                 order BY 4;
 SQL
         );
