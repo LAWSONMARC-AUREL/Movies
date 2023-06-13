@@ -22,6 +22,7 @@ class Movie
     private int $posterId;
 
     /**
+     * Accesseur sur l'attribut id de la classe Movie
      * @return int|null
      */
     public function getId(): ?int
@@ -30,6 +31,7 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut title de la classe Movie
      * @return string
      */
     public function getTitle(): string
@@ -38,6 +40,7 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut tagline de la classe Movie
      * @return string
      */
     public function getTagline(): string
@@ -46,6 +49,7 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut runtime de la classe Movie
      * @return string
      */
     public function getRuntime(): string
@@ -54,6 +58,7 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut releasedate de la classe Movie
      * @return string
      */
     public function getReleaseDate(): string
@@ -62,6 +67,7 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut overview de la classe Movie
      * @return string
      */
     public function getOverview(): string
@@ -70,6 +76,7 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut original de la classe Movie
      * @return string
      */
     public function getOriginal(): string
@@ -78,6 +85,7 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut originaltitle de la classe Movie
      * @return string
      */
     public function getOriginalTitle(): string
@@ -86,6 +94,7 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut originallanguage de la classe Movie
      * @return string
      */
     public function getOriginalLanguage(): string
@@ -94,12 +103,115 @@ class Movie
     }
 
     /**
+     * Accesseur sur l'attribut posterid de la classe Movie
      * @return int
      */
     public function getPosterId(): int
     {
         return $this->posterId;
     }
+    /**
+     * Modificateur de l'attribut id de la classe Movie
+     * @param int|null $id
+     * @return Movie
+     */
+    public function setId(?int $id): Movie
+    {
+        $this->id = $id;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut title de la classe Movie
+     * @param string $title
+     * @return Movie
+     */
+    public function setTitle(string $title): Movie
+    {
+        $this->title = $title;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut tagline de la classe Movie
+     * @param string $tagline
+     * @return Movie
+     */
+    public function setTagline(string $tagline): Movie
+    {
+        $this->tagline = $tagline;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut runtime de la classe Movie
+     * @param string $runtime
+     * @return Movie
+     */
+    public function setRuntime(string $runtime): Movie
+    {
+        $this->runtime = $runtime;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut releasedate de la classe Movie
+     * @param string $releaseDate
+     * @return Movie
+     */
+    public function setReleaseDate(string $releaseDate): Movie
+    {
+        $this->releaseDate = $releaseDate;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut overview de la classe Movie
+     * @param string $overview
+     * @return Movie
+     */
+    public function setOverview(string $overview): Movie
+    {
+        $this->overview = $overview;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut original de la classe Movie
+     * @param string $original
+     * @return Movie
+     */
+    public function setOriginal(string $original): Movie
+    {
+        $this->original = $original;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut originalTitle de la classe Movie
+     * @param string $originalTitle
+     * @return Movie
+     */
+    public function setOriginalTitle(string $originalTitle): Movie
+    {
+        $this->originalTitle = $originalTitle;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut originallanguage de la classe Movie
+     * @param string $originalLanguage
+     * @return Movie
+     */
+    public function setOriginalLanguage(string $originalLanguage): Movie
+    {
+        $this->originalLanguage = $originalLanguage;
+        return $this;
+    }
+    /**
+     * Modificateur de l'attribut posterid de la classe Movie
+     * @param int $posterId
+     * @return Movie
+     */
+    public function setPosterId(int $posterId): Movie
+    {
+        $this->posterId = $posterId;
+        return $this;
+    }
+
+
 
     /**
      * Renvoie un film précis à l'aide de son id ou EntityNotFoundException
@@ -122,6 +234,20 @@ SQL
             throw new EntityNotFoundException("id du film invalide");
         }
         return $ligne;
+    }
+
+    public function delete(): Movie
+    {
+        $request = MyPDO::getInstance()->prepare(
+            <<<'SQL'
+            DELETE FROM artist
+            WHERE id= :idMovie
+SQL
+        );
+        $request->bindValue(':idMovie', $this->getId());
+        $request->execute();
+        $this->setId(null);
+        return $this;
     }
 
 
