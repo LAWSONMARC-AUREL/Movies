@@ -14,13 +14,13 @@ foreach ($movies as $elt) {
 
     $webpage->appendContent(<<<HTML
         <div class='movie'>
+        <a href='movies-details.php?movieId={$elt->getId()}'>
         <div class='movie_image'>
-            <a href='movies-details.php?movieId={$elt->getId()}'>
                 <img src='image.php?imageId={$elt->getPosterId()}&gender=movie' alt=''>
-                <p>{$webpage->escapeString($elt->getTitle())}</p>
-
-            </a>
-        
+                
+            
+        <p class='title_movie'>{$webpage->escapeString($elt->getTitle())}</p>
+        </a>
          
             </div>
 HTML);
