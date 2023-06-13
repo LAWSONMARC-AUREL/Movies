@@ -79,11 +79,19 @@ footer{
     font-size: x-large;
 }
 
-.insert{
-    text-align: center;
-    margin:15px;
-}
+
 
 .add{
     color: greenyellow;
+}
+
+
+.buttons{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.buttons>*{
+    margin: 15px;
 }
