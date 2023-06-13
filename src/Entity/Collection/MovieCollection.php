@@ -27,4 +27,20 @@ SQL
 
 
     }
+    public static function getMovieByactorId(int $PeopleId): array
+    {
+        $request=MyPdo::getInstance()->prepare(
+            <<<SQL
+                SELECT m.id,title,tagline,runtime,releaseDate,overview,originalTitle,originalLanguage,posterId
+                FROM cast c, movie m
+                WHERE c.peopleId=:PeopleId
+                AND c.movieID = m.id
+                order BY 4;
+SQL
+        );
+        $request->execute([":PeopleId"=>$PeopleId]);
+        return $request->fetchAll(PDO::FETCH_CLASS, Movie::class);
+
+
+    }
 }
