@@ -110,10 +110,22 @@ a>img:hover{
     background-color: aliceblue;
 }
 
+.buttons{
+    background-color: aquamarine;
+}
 .header{
     background-color: darkorange;
 }
 
+.buttons{
+    display: flex;
+    flex-direction: row;
+
+}
+.buttons>*{
+    text-align: center;
+    flex:1;
+}
 
 @media screen and (max-width: 500px){
     .presentation{
