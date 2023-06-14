@@ -225,14 +225,14 @@ SQL
     {
         $request = MyPDO::getInstance()->prepare(
             <<<'SQL'
+            DELETE FROM movie_genre
+            WHERE movieId=:idMovie;
+
             DELETE FROM cast
             WHERE movieId=:idMovie;
 
-            DELETE FROM movie_genre
-            WHERE movieId:idMovie;
-
             DELETE FROM movie
-            WHERE id= :idMovie;
+            WHERE id=:idMovie;
 SQL
         );
         $request->bindValue(':idMovie', $this->getId());

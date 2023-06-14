@@ -10,19 +10,13 @@
 
     },
     "autoload-dev": {
-<<<<<<< HEAD
-        "psr-4": {"Tests\\":"tests/"
 
-        }
-
-    },
-=======
         "psr-4": {
             "Tests\\":"tests/"
         }
     },
 
->>>>>>> 3747df424539f8f2dd080224017253c94970d6fd
+
     "authors": [
         {
             "name": "Benjamin Haas",
@@ -55,18 +49,17 @@
             "Composer\\Config::disableProcessTimeout",
             "bin/run-server.bat"
         ],
-<<<<<<< HEAD
-        "start": "@start:linux",
+
         "test:Livrable2": [
             "php vendor/bin/codecept run Livrable2"
-        ]
-    }
-=======
+        ],
+
+
         "test:Movie": [
             "php vendor/bin/codecept run Movies"
         ],
 
         "start": "@start:linux"
         }
->>>>>>> 3747df424539f8f2dd080224017253c94970d6fd
+
     }
