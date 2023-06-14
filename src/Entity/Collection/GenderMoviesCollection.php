@@ -21,6 +21,7 @@ class GenderMoviesCollection
             <<<'SQL'
              SELECT  *
              FROM genre
+             ORDER BY name
 SQL
         );
         $request->execute();
