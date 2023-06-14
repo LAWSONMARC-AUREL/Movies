@@ -13,7 +13,7 @@ class Movie
     private int|null $id;
     private string $title;
     private string $tagline;
-    private string $runtime;
+    private int $runtime;
     private string $releaseDate;
     private string $overview;
     private string $originalTitle;
@@ -51,7 +51,7 @@ class Movie
      * Accesseur sur l'attribut runtime de la classe Movie
      * @return string
      */
-    public function getRuntime(): string
+    public function getRuntime(): int
     {
         return $this->runtime;
     }
@@ -136,7 +136,7 @@ class Movie
      * @param string $runtime
      * @return Movie
      */
-    public function setRuntime(string $runtime): Movie
+    public function setRuntime(int $runtime): Movie
     {
         $this->runtime = $runtime;
         return $this;
@@ -237,7 +237,7 @@ SQL
 
     }
 
-    public static function create(String $title, String $tagline, String $runtime, String $releaseDate, String $overview, String $originaltitle, String $originalLanguage, ?int $posterId, ?int $id=null): Movie
+    public static function create(String $title, String $tagline, int $runtime, String $releaseDate, String $overview, String $originaltitle, String $originalLanguage, ?int $posterId, ?int $id=null): Movie
     {
         $mov=new Movie();
         $mov->setId($id);
