@@ -27,7 +27,7 @@ try {
             <div class='Infrormation'>
                 <div class="Important">
                     <div class="Title">{$appWebPage->escapeString($act->getName())}</div>
-                    <div>{$appWebPage->escapeString($act->getPlaceOfBirth())}</div>
+                    <div class="place">{$appWebPage->escapeString($act->getPlaceOfBirth())}</div>
                     <div class="date">
                         <p>{$appWebPage->escapeString($act->getBirthday())}</p>
                         <p>&nbsp;-&nbsp;</p>
@@ -50,8 +50,10 @@ HTML);
              </div> 
              <div class="info">
                 <div class="inf_movie">
+                    
                     <div class="tiltle_movie">{$appWebPage->escapeString($elt->getTitle())}</div>
                     <div>{$appWebPage->escapeString($elt->getReleaseDate())}</div>
+                    
                 </div>
                 <div class="role">{$appWebPage->escapeString($act->getRole($elt->getId()))}</div>
             </div>
