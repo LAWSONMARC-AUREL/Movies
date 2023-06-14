@@ -222,7 +222,7 @@ SQL
     {
         $request = MyPDO::getInstance()->prepare(
             <<<'SQL'
-            DELETE FROM artist
+            DELETE FROM movie
             WHERE id= :idMovie
 SQL
         );
@@ -254,6 +254,24 @@ SQL
 
     protected function update(): Movie
     {
+        $request=MyPdo::getInstance()->prepare(
+            <<<SQL
+            UPDATE movie
+            SET title=:Title,
+                tagline=:Tagline,
+                runtime=:Runtime,
+                releasedate=:Release,
+                overview=:Overview,
+                originaltitle=:Original,
+                originalLanguage=:Language
+            WHERE id=:MovieId ;
+
+
+SQL
+        );
+        $request->execute([":Title"=>$this->getTitle(),":Tagline"=>$this->getTagline(),":Runtime"=>$this->getRuntime(),
+            "Release"=>$this->getReleaseDate(),":Overview"=>$this->getOverview(),":Original"=>$this->getoriginalTitle(),":Language"=>$this->getOriginalLanguage(),
+            ":MovieId"=>$this->getId()]);
         return $this;
     }
 
