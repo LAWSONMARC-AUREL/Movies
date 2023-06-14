@@ -49,5 +49,8 @@
             "bin/run-server.bat"
 
         ],
+        "test:Movie": [
+            "php vendor/bin/codecept run Movies"
+        ],
         "start": "@start:linux"}
     }

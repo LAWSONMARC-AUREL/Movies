@@ -1,7 +1,5 @@
 <?php
-namespace Tests\Movies\Collection;
-
-use Tests\_generated;
+namespace Tests;
 
 /**
  * Inherited Methods

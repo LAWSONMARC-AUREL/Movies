@@ -1,6 +1,6 @@
 <?php
 namespace Tests\Collection;
-use Tests\Movies\Collection\MoviesTester;
+use Tests\_support\MoviesTester;
 
 class MovieCollectionCest
 {
