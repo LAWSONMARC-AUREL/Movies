@@ -229,7 +229,7 @@ SQL
             WHERE movieId=:idMovie;
 
             DELETE FROM cast
-            WHERE movieId=:idMovie;
+            WHERE movieId= :idMovie;
 
             DELETE FROM movie
             WHERE id=:idMovie;
