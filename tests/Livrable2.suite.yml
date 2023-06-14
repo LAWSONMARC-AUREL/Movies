@@ -1,0 +1,6 @@
+actor: Livrable2Tester
+modules:
+    enabled:
+        -Tests\Helper\Livrable2
+        - Asserts
+        - Db:
