@@ -9,6 +9,9 @@ use Html\AppWebPage;
 try {
     $appWebPage = new AppWebPage();
     $appWebPage->appendCssUrl("css/Actors-details.css");
+    $appWebPage->appendContent(<<<HTML
+ <div class="accueil"><a class="bouton" href="/">Home</a></div>
+HTML);
     if (!(isset($_GET['actorId'])) || !ctype_digit($_GET['actorId'])) {
         throw new ParameterException("Paramètre incorrect");
     }

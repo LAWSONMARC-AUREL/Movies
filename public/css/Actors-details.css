@@ -9,11 +9,22 @@ html{
     margin:0;
 
 }
+.bouton{
+    display: flex;
+    justify-content: center;
+}
+.bouton:link{
+    text-decoration: none;
+    color: greenyellow;
+    font-family:cursive;
+    font-size: large;
+
+}
 .header{
     display: flex;
     justify-content: center;
 }
-h1{
+h1,.bouton{
 
     color: greenyellow;
 }
@@ -117,6 +128,9 @@ footer{
         align-items: start;
 
 
+    }
+    .info{
+        flex-wrap: wrap;
     }
 
     .inf_movie{
