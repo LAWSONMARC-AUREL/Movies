@@ -51,12 +51,13 @@ h1{
 }
 
 .Actor{
-    flex-direction: row;
     border : 2px solid blue;
     margin : 2px;
+    flex-direction: column;
 }
 .Actor>*{
     margin: 5px;
+
 }
 
 .Personnal>*{
@@ -76,10 +77,12 @@ h1{
 .presentation{
     border : 2px solid red;
     margin : 2px;
+    flex-direction: column;
 }
 
 .presentation>*{
     margin : 5px;
+
 }
 
 a {
@@ -127,27 +130,27 @@ a>img:hover{
     flex:1;
 }
 
-@media screen and (max-width: 500px){
-    .presentation{
-        flex-direction: column;
-    }
-    .Actor
-    {
-        flex-direction: column;
-    }
-
-
-
-    .Image,.poster{
-        display: flex;
-        justify-content: center;
-    }
-
-
-
-
+.Image,.poster{
+    display: flex;
+    justify-content: center;
 }
 
+.presentation,.information{
+    flex:1;
+}
+
+
+
+
+
+@media screen and (min-width: 500px) {
+    .Image,.poster{
+        display: block;
+    }
+    .Actor,.presentation{
+        flex-direction: row;
+    }
+}
 @media screen and (min-width: 1000px){
     body{
         width: 1000px;

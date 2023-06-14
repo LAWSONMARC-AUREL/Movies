@@ -22,8 +22,8 @@ try {
     $appWebPage->appendContent(<<<HTML
 <div class="buttons">
         <a href="/"><div class="accueil">Home</div></a>
-        <a href="admin/movies-form.php?movieID={$movieId}"><div class="Update">Update</div></a>
-        <a href="admin/movies-delete.php?movieID={$movieId}"><div class="Delete">Delete</div></a>
+        <a href="admin/movies-form.php?movieId={$movieId}"><div class="Update">Update</div></a>
+        <a href="admin/movies-delete.php?movieId={$movieId}"><div class="Delete">Delete</div></a>
 </div>
 <div class="content">
     <div class="presentation">

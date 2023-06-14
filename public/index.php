@@ -46,6 +46,11 @@ $webpage->appendContent("</select><button type='submit'>Envoyer</button></form> 
 
 $webpage->appendContent("<a class='insert' href='admin/movies-form.php'><div class='add'>Add new movie</div></a></div><div class='content'>");
 
+$genders=Collection\GenderMoviesCollection::findAll();
+
+
+$webpage->appendContent("<a class='insert' href='admin/movies-form.php'><div class='add'>Add new movie</div></a></div><div class='content'>");
+
 foreach ($movies as $elt) {
 
     $webpage->appendContent(<<<HTML
