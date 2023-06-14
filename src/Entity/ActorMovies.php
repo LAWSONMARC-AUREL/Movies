@@ -81,6 +81,11 @@ class ActorMovies
         return $this->id;
     }
 
+    /**Méthode qui renvoie un actormovie selon son identifant
+     * Renvoie un film précis à l'aide de son id ou EntityNotFoundException
+     * @param int $id
+     * @return ActorMovies
+     */
     public static function findById(int $id): ActorMovies
     {
         $request = MyPDO::getInstance()->prepare(
@@ -98,6 +103,11 @@ SQL
         }
         return $ligne;
     }
+
+    /**Méthodes qui le role d'un acteur dans un film dont l'id est donnée en argument
+     * @param int $movieId
+     * @return String
+     */
 
     public function getRole(int $movieId): String
     {

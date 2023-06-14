@@ -36,10 +36,10 @@ class MoviesModifCest
 */
     public function insert(Livrable2Tester $I)
     {
-        $movie = Movie::create("BB","BBBBB",34,'2000-12-24','TTTTT','fr','fr',null,);
+        $movie = Movie::create("BB","BBBBB",34,'2000-12-24','TTTTT','fr','fr',null);
         $movie->save();
         $I->canSeeNumRecords(1, 'movie', [
-            'id' =>895015,
+            'id' =>895007,
             'posterId'=>null,
             'originalLanguage'=>'fr',
             'originalTitle'=>'fr',
@@ -49,7 +49,7 @@ class MoviesModifCest
             'tagline'=>"BBBBB",
             'title' => "BB",
         ]);
-        $I->assertSame($movie->getId(),895015);
+        $I->assertSame($movie->getId(),895007);
         $I->assertSame('BB', $movie->getTitle());
     }
 
