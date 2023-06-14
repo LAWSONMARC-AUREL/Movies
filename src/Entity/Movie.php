@@ -286,15 +286,15 @@ SQL
         if ($this->posterId==null) {
             $request = MyPDO::getInstance()->prepare(
                 <<<'SQL'
-            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title,id)
-            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title,:id)
+            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title)
+            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title)
 SQL
             );
         } else {
             $request = MyPDO::getInstance()->prepare(
                 <<<'SQL'
-            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title,id,posterId)
-            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title,:id,:posterId)
+            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title,posterId)
+            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title,:posterId)
 SQL
             );
             $request->bindValue(':posterId', $this->getPosterId());
@@ -308,7 +308,6 @@ SQL
         $request->bindValue(':runtime', $this->getRuntime());
         $request->bindValue(':tagline', $this->getTagline());
         $request->bindValue(':title', $this->getTitle());
-        $request->bindValue(':id', $this->getId());
         $request->execute();
         $this->setId((int)MYPDO::getInstance()->lastInsertId());
 
