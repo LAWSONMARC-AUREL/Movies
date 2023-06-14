@@ -13,7 +13,7 @@ class Image
     private int $id;
     private string $jpeg;
 
-    /**
+    /**Accesseur sur l'attribut id de la classe Image
      * @return int
      */
     public function getId(): int
@@ -21,7 +21,7 @@ class Image
         return $this->id;
     }
 
-    /**
+    /**Accesseur sur l'attribut jpeg de la classe Movie
      * @return string
      */
     public function getJpeg(): string

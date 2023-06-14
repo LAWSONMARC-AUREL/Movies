@@ -195,7 +195,7 @@ class Movie
 
 
 
-    /**
+    /**Méthode qui renvoie un movie selon son identifant
      * Renvoie un film précis à l'aide de son id ou EntityNotFoundException
      * @param int $id
      * @return Movie
@@ -218,6 +218,9 @@ SQL
         return $ligne;
     }
 
+    /** Méthode qui permet de supprimer un movie de la base donnée
+     * @return $this
+     */
     public function delete(): Movie
     {
         $request = MyPDO::getInstance()->prepare(
@@ -229,7 +232,7 @@ SQL
             WHERE movieId= :idMovie;
 
             DELETE FROM movie
-            WHERE id= :idMovie;
+            WHERE id=:idMovie;
 SQL
         );
         $request->bindValue(':idMovie', $this->getId());
@@ -238,12 +241,29 @@ SQL
         return $this;
     }
 
+    /**
+     * Constructeur de la classe movie
+     */
     private function __construct()
     {
 
     }
 
+
+    /** Méthode qui crée un movie avec ses differents attributs donnés en paramètre elle fait appelle au constructeur de la classe
+     * @param String $title
+     * @param String $tagline
+     * @param String $runtime
+     * @param String $releaseDate
+     * @param String $overview
+     * @param String $originaltitle
+     * @param String $originalLanguage
+     * @param int|null $posterId
+     * @param int|null $id
+     * @return Movie
+     */
     public static function create(String $title, String $tagline, int $runtime, String $releaseDate, String $overview, String $originaltitle, String $originalLanguage, ?int $posterId, ?int $id=null): Movie
+
     {
         $mov=new Movie();
         $mov->setId($id);
@@ -258,6 +278,9 @@ SQL
         return $mov;
     }
 
+    /**Methode qui permet modifier un movie dans la base de donnée
+     * @return $this
+     */
     protected function update(): Movie
     {
         $request=MyPdo::getInstance()->prepare(
@@ -281,6 +304,9 @@ SQL
         return $this;
     }
 
+    /**Méthodes qui permet d'ajouter un movie dans la base de donnée
+     * @return $this
+     */
     protected function insert(): Movie
     {
         if ($this->posterId==null) {
@@ -315,7 +341,9 @@ SQL
     }
 
 
-
+    /** Méthode qui permet d'enregistrer les modifications ou insertion d'un movie dans la base de donnée
+     * @return $this
+     */
     public function save(): Movie
     {
         if ($this->getId() == null) {
