@@ -13,7 +13,7 @@ class Movie
     private int|null $id;
     private string $title;
     private string $tagline;
-    private string $runtime;
+    private int $runtime;
     private string $releaseDate;
     private string $overview;
     private string $originalTitle;
@@ -51,7 +51,7 @@ class Movie
      * Accesseur sur l'attribut runtime de la classe Movie
      * @return string
      */
-    public function getRuntime(): string
+    public function getRuntime(): int
     {
         return $this->runtime;
     }
@@ -136,7 +136,7 @@ class Movie
      * @param string $runtime
      * @return Movie
      */
-    public function setRuntime(string $runtime): Movie
+    public function setRuntime(int $runtime): Movie
     {
         $this->runtime = $runtime;
         return $this;
@@ -225,8 +225,14 @@ SQL
     {
         $request = MyPDO::getInstance()->prepare(
             <<<'SQL'
+            DELETE FROM cast
+            WHERE movieId=:idMovie;
+
+            DELETE FROM movie_genre
+            WHERE movieId:idMovie;
+
             DELETE FROM movie
-            WHERE id= :idMovie
+            WHERE id= :idMovie;
 SQL
         );
         $request->bindValue(':idMovie', $this->getId());
@@ -243,6 +249,7 @@ SQL
 
     }
 
+
     /** Méthode qui crée un movie avec ses differents attributs donnés en paramètre elle fait appelle au constructeur de la classe
      * @param String $title
      * @param String $tagline
@@ -255,7 +262,8 @@ SQL
      * @param int|null $id
      * @return Movie
      */
-    public static function create(String $title, String $tagline, String $runtime, String $releaseDate, String $overview, String $originaltitle, String $originalLanguage, ?int $posterId, ?int $id=null): Movie
+    public static function create(String $title, String $tagline, int $runtime, String $releaseDate, String $overview, String $originaltitle, String $originalLanguage, ?int $posterId, ?int $id=null): Movie
+
     {
         $mov=new Movie();
         $mov->setId($id);
@@ -304,15 +312,15 @@ SQL
         if ($this->posterId==null) {
             $request = MyPDO::getInstance()->prepare(
                 <<<'SQL'
-            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title,id)
-            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title,:id)
+            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title)
+            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title)
 SQL
             );
         } else {
             $request = MyPDO::getInstance()->prepare(
                 <<<'SQL'
-            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title,id,posterId)
-            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title,:id,:posterId)
+            INSERT INTO movie(originalLanguage,originalTitle,overview,releaseDate,runtime,tagline,title,posterId)
+            VALUES( :originalLanguage,:originalTitle,:overview,:releaseDate,:runtime,:tagline,:title,:posterId)
 SQL
             );
             $request->bindValue(':posterId', $this->getPosterId());
@@ -326,7 +334,6 @@ SQL
         $request->bindValue(':runtime', $this->getRuntime());
         $request->bindValue(':tagline', $this->getTagline());
         $request->bindValue(':title', $this->getTitle());
-        $request->bindValue(':id', $this->getId());
         $request->execute();
         $this->setId((int)MYPDO::getInstance()->lastInsertId());
 

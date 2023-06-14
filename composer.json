@@ -7,13 +7,22 @@
         "psr-4": {
             "": "src/"
         }
+
     },
     "autoload-dev": {
+<<<<<<< HEAD
         "psr-4": {"Tests\\":"tests/"
 
         }
 
     },
+=======
+        "psr-4": {
+            "Tests\\":"tests/"
+        }
+    },
+
+>>>>>>> 3747df424539f8f2dd080224017253c94970d6fd
     "authors": [
         {
             "name": "Benjamin Haas",
@@ -25,7 +34,11 @@
         "ext-pdo": "*"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.17"
+        "friendsofphp/php-cs-fixer": "^3.17",
+        "codeception/codeception": "~4.1",
+        "codeception/module-phpbrowser": "~1",
+        "codeception/module-asserts": "~1",
+        "codeception/module-db": "~1"
     },
     "scripts": {
         "start:linux": [
@@ -42,9 +55,18 @@
             "Composer\\Config::disableProcessTimeout",
             "bin/run-server.bat"
         ],
+<<<<<<< HEAD
         "start": "@start:linux",
         "test:Livrable2": [
             "php vendor/bin/codecept run Livrable2"
         ]
     }
+=======
+        "test:Movie": [
+            "php vendor/bin/codecept run Movies"
+        ],
+
+        "start": "@start:linux"
+        }
+>>>>>>> 3747df424539f8f2dd080224017253c94970d6fd
     }

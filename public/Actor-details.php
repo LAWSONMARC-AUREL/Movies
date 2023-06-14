@@ -9,6 +9,9 @@ use Html\AppWebPage;
 try {
     $appWebPage = new AppWebPage();
     $appWebPage->appendCssUrl("css/Actors-details.css");
+    $appWebPage->appendContent(<<<HTML
+ <div class="accueil"><a class="bouton" href="/">Home</a></div>
+HTML);
     if (!(isset($_GET['actorId'])) || !ctype_digit($_GET['actorId'])) {
         throw new ParameterException("Paramètre incorrect");
     }
@@ -27,7 +30,7 @@ try {
             <div class='Infrormation'>
                 <div class="Important">
                     <div class="Title">{$appWebPage->escapeString($act->getName())}</div>
-                    <div>{$appWebPage->escapeString($act->getPlaceOfBirth())}</div>
+                    <div class="place">{$appWebPage->escapeString($act->getPlaceOfBirth())}</div>
                     <div class="date">
                         <p>{$appWebPage->escapeString($act->getBirthday())}</p>
                         <p>&nbsp;-&nbsp;</p>
@@ -43,21 +46,23 @@ HTML);
     $appWebPage->appendContent("<div class='movies'>");
     foreach($tab as $elt) {
         $appWebPage->appendContent(<<<HTML
-        
+            
             <a class="movie" href="Movies-details.php?movieId={$elt->getId()}">
             <div class="poster">
                 <img class="photo" src="image.php?imageId={$elt->getPosterId()}">
              </div> 
              <div class="info">
                 <div class="inf_movie">
+                    
                     <div class="tiltle_movie">{$appWebPage->escapeString($elt->getTitle())}</div>
                     <div>{$appWebPage->escapeString($elt->getReleaseDate())}</div>
+                    
                 </div>
                 <div class="role">{$appWebPage->escapeString($act->getRole($elt->getId()))}</div>
             </div>
             
             </a>  
-        
+       
 HTML);
     }
     $appWebPage->appendContent("</div>");

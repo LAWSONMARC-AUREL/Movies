@@ -77,7 +77,7 @@ class MoviesForm
         
         <label for="runtime">
         Runtime
-        <td><input name="runtime" type="text" value="{$this->getMovie()?->getRuntime()}" required>
+        <td><input name="runtime" type="number" value="{$this->getMovie()?->getRuntime()}" required>
         </label>
         
         <label for="tagline">
@@ -86,8 +86,7 @@ class MoviesForm
         </label>
         
         <label for="posterId">
-        PosterId
-        <input name="posterId" type="number" value="{$this->getMovie()?->getPosterId()}" >
+        <input name="posterId" type="hidden" value="{$this->getMovie()?->getPosterId()}" >
         </label>
         
         
@@ -157,12 +156,12 @@ class MoviesForm
             throw new ParameterException('ReleaseDate pas defini');
         }
 
-        if (isset($_POST['runtime']) && !($_POST['runtime'] == null)) {
+        if (isset($_POST['runtime']) && ctype_digit($_POST['runtime'])) {
 
-            $runtime=$this->stripTagsAndTrim($_POST['runtime']);
+            $runtime=(int)$_POST['runtime'];
 
         } else {
-            throw new ParameterException('Runtime pas defini');
+            throw new ParameterException('Runtime pas defini ou mal');
         }
 
         if (isset($_POST['tagline']) && !($_POST['tagline'] == null)) {

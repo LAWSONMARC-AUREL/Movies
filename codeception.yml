@@ -6,9 +6,12 @@ paths:
     support: tests/_support
     envs: tests/_envs
 actor_suffix: Tester
+<<<<<<< HEAD
 extensions:
     enabled:
         - Codeception\Extension\RunFailed
+=======
+>>>>>>> 3747df424539f8f2dd080224017253c94970d6fd
 modules :
     config :
         Db: # configuration injected into MyPdo in _support/Helper/*.php, if necessary
@@ -18,3 +21,9 @@ modules :
             dump: "tests/_data/movie_lite.sql"
             populate: true
             cleanup: true
+<<<<<<< HEAD
+=======
+extensions:
+    enabled:
+        - Codeception\Extension\RunFailed
+>>>>>>> 3747df424539f8f2dd080224017253c94970d6fd
