@@ -42,6 +42,8 @@ SQL
              WHERE id IN (SELECT movieId
                             FROM movie_genre
                             WHERE genreId= :genreId)
+            ORDER BY title;
+            
              
 SQL
         );
