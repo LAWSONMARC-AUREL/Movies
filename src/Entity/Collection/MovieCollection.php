@@ -27,6 +27,11 @@ SQL
 
 
     }
+
+    /**Methode qui permet de renvoyer l'ensemble des films d'un acteur dont son identifier  est donné en paramètre
+     * @param int $PeopleId
+     * @return Movie[]
+     */
     public static function getMovieByactorId(int $PeopleId): array
     {
         $request=MyPdo::getInstance()->prepare(
