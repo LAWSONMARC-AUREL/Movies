@@ -94,4 +94,10 @@
      3) test:cs : permet de lancer la vérification du csfixer 
      4) fix:cs : permet de lancer la correction du cdfixer
      5) start : alias pour le script start:linux
+     6) test:Movie : permet de lancer les tests du livrable1
+     7) test:Livrable2 : permet de lancer les tests du livrable2 (provoque erreur car mauvaise base de données et solution introuvée)
 * ``composer.lock`` : Répertorie la version exact du composer
+
+## Les tests : 
+* Livrable 1 : Tests sur toutes les méthodes des classes hormis celles de modification 
+* Livrable 2 : Tests sur les méthodes insert/delete/update
