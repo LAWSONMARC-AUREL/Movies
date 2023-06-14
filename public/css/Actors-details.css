@@ -1,5 +1,5 @@
 .content,.avatar,.Information,.Important,.Title,.date,.bio,
-.movie,.movies,.poster,.info,.inf_movie,.role,.date,.place{
+.movie,.movies,.poster,.info,.inf_movie,.role,.date,.place.tiltle_movie{
     display:flex;
 
 }
@@ -104,21 +104,23 @@ a:link{
     .presentation{
         flex-direction: row;
     }
+    .Important{
+        align-items: start;
+    }
     .movie{
         flex-direction: row;
         flex: 1;
     }
     .movies{
-
         align-items: start;
-        flex-wrap: wrap;
+
     }
 
     .inf_movie{
         display: flex;
         flex-direction: row;
-        align-items: start;
         justify-content: space-between;
+
 
 
     }
