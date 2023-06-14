@@ -135,6 +135,10 @@ a>img:hover{
     justify-content: center;
 }
 
+.presentation,.information{
+    flex:1;
+}
+
 
 
 
