@@ -27,6 +27,7 @@ try {
             <div class='Infrormation'>
                 <div class="Important">
                     <div class="Title">{$appWebPage->escapeString($act->getName())}</div>
+                    <div>{$appWebPage->escapeString($act->getPlaceOfBirth())}</div>
                     <div class="date">
                         <p>{$appWebPage->escapeString($act->getBirthday())}</p>
                         <p>&nbsp;-&nbsp;</p>
