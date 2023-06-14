@@ -27,9 +27,9 @@ class GenderMoviesCollectionCest
         $I->assertCount(count($expectedGenders), $genders);
         $I->assertContainsOnlyInstancesOf(Gender::class, $genders);
         foreach ($genders as $index => $gender) {
-            $expectedArtist = $expectedGenders[$index];
-            $I->assertEquals($expectedArtist['id'], $gender->getId());
-            $I->assertEquals($expectedArtist['name'], $gender->getName());
+            $expectedGender = $expectedGenders[$index];
+            $I->assertEquals($expectedGender['id'], $gender->getId());
+            $I->assertEquals($expectedGender['name'], $gender->getName());
         }
     }
     public function findAllMoviesByGender(MoviesTester $I): void
@@ -42,16 +42,16 @@ class GenderMoviesCollectionCest
         $I->assertCount(count($expectedMovies), $movies);
         $I->assertContainsOnlyInstancesOf(Movie::class, $movies);
         foreach ($movies as $index => $movie) {
-            $expectedArtist = $expectedMovies[$index];
-            $I->assertEquals($expectedArtist['id'], $movie->getId());
-            $I->assertEquals($expectedArtist['title'], $movie->getTitle());
-            $I->assertEquals($expectedArtist['tagline'], $movie->getTagline());
-            $I->assertEquals($expectedArtist['runtime'], $movie->getRuntime());
-            $I->assertEquals($expectedArtist['releaseDate'], $movie->getReleaseDate());
-            $I->assertEquals($expectedArtist['overview'], $movie->getOverview());
-            $I->assertEquals($expectedArtist['originalTitle'], $movie->getOriginalTitle());
-            $I->assertEquals($expectedArtist['originalLanguage'], $movie->getOriginalLanguage());
-            $I->assertEquals($expectedArtist['posterId'], $movie->getPosterId());
+            $expectedMovie = $expectedMovies[$index];
+            $I->assertEquals($expectedMovie['id'], $movie->getId());
+            $I->assertEquals($expectedMovie['title'], $movie->getTitle());
+            $I->assertEquals($expectedMovie['tagline'], $movie->getTagline());
+            $I->assertEquals($expectedMovie['runtime'], $movie->getRuntime());
+            $I->assertEquals($expectedMovie['releaseDate'], $movie->getReleaseDate());
+            $I->assertEquals($expectedMovie['overview'], $movie->getOverview());
+            $I->assertEquals($expectedMovie['originalTitle'], $movie->getOriginalTitle());
+            $I->assertEquals($expectedMovie['originalLanguage'], $movie->getOriginalLanguage());
+            $I->assertEquals($expectedMovie['posterId'], $movie->getPosterId());
         }
     }
 
