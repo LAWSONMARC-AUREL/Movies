@@ -35,4 +35,29 @@ class MovieCollectionCest
             $I->assertEquals($expectedArtist['posterId'], $movie->getPosterId());
         }
     }
+
+    public function getMovieByactorId(MoviesTester $I): void
+    {
+        $expectedMovies = [
+            ['id' => 630, 'title' => "Le Magicien d'Oz", 'tagline'=> 'Une éblouissante fantaisie en couleurs !','runtime' => 101, 'releaseDate' => '1939-08-15' , 'overview' => "Dorothy Gale, une jeune orpheline, est élevée dans une ferme du Kansas tenue par sa tante et son oncle. Son chien Toto étant persécuté par la méchante Almira Gulch, Dorothy demande aux trois ouvriers de la ferme de le protéger. Cependant personne ne semble prendre au sérieux les craintes de la jeune fille. Almira Gulch finit par s'emparer de Toto avec l'intention de le tuer. Mais le chien s'échappe et retourne près de Dorothy qui décide alors de s'enfuir. Arrivée à la ferme, une tornade se forme avant que Dorothy ne puisse se réfugier dans la cave..." ,'originalTitle'=>'The Wizard of Oz', 'originalLanguage'=>'en'  , 'posterId' =>16044 ]
+            ];
+
+        $movies = MovieCollection::getMovieByactorId();
+        $I->assertCount(count($expectedMovies), $movies);
+        $I->assertContainsOnlyInstancesOf(Movie::class, $movies);
+        foreach ($movies as $index => $movie) {
+            $expectedArtist = $expectedMovies[$index];
+            $I->assertEquals($expectedArtist['id'], $movie->getId());
+            $I->assertEquals($expectedArtist['title'], $movie->getTitle());
+            $I->assertEquals($expectedArtist['tagline'], $movie->getTagline());
+            $I->assertEquals($expectedArtist['runtime'], $movie->getRuntime());
+            $I->assertEquals($expectedArtist['releaseDate'], $movie->getReleaseDate());
+            $I->assertEquals($expectedArtist['overview'], $movie->getOverview());
+            $I->assertEquals($expectedArtist['originalTitle'], $movie->getOriginalTitle());
+            $I->assertEquals($expectedArtist['originalLanguage'], $movie->getOriginalLanguage());
+            $I->assertEquals($expectedArtist['posterId'], $movie->getPosterId());
+        }
+    }
+
+
 }

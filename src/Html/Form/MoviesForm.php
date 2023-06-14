@@ -86,7 +86,6 @@ class MoviesForm
         </label>
         
         <label for="posterId">
-        PosterId
         <input name="posterId" type="hidden" value="{$this->getMovie()?->getPosterId()}" >
         </label>
         

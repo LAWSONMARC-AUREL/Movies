@@ -35,7 +35,7 @@ SQL
                 FROM cast c, movie m
                 WHERE c.peopleId=:PeopleId
                 AND c.movieID = m.id
-                order BY 4;
+                order BY 2;
 SQL
         );
         $request->execute([":PeopleId"=>$PeopleId]);
