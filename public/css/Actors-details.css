@@ -1,5 +1,5 @@
 .content,.avatar,.Information,.Important,.Title,.date,.bio,
-.movie,.movies,.poster,.info,.inf_movie,.role,.date,.place.tiltle_movie{
+.movie,.movies,.poster,.info,.inf_movie,.role,.date,.place.tiltle_movie,.m{
     display:flex;
 
 }
@@ -9,11 +9,22 @@ html{
     margin:0;
 
 }
+.bouton{
+    display: flex;
+    justify-content: center;
+}
+.bouton:link{
+    text-decoration: none;
+    color: greenyellow;
+    font-family:cursive;
+    font-size: large;
+
+}
 .header{
     display: flex;
     justify-content: center;
 }
-h1{
+h1,.bouton{
 
     color: greenyellow;
 }
@@ -21,6 +32,7 @@ body{
     background-image: url("../img/background.png");
     background-size: cover;
     height: 90%;
+
     flex-direction:column ;
     display: flex;}
 .date{
@@ -60,7 +72,7 @@ body,.content,.Information,.Important,.info{
     flex: 1;
 }
 .info{
-    flex-grow: 1;
+    flex: 1;
     justify-content: space-evenly;
 }
 .movies{
@@ -84,13 +96,13 @@ footer{
     box-shadow: 10px 5px 5px 5px rgba(214,162,30,1);}
 
 
-a{  text-decoration: none;
+.movie{  text-decoration: none;
     display: flex;
     flex-direction: column;
 
 
 }
-a:link{
+.movie:link{
     text-decoration: none;
     color: darkblue;
     font-family:cursive;
@@ -100,7 +112,8 @@ a:link{
     border-radius: 42px 42px 42px 42px;
 }
 
-@media screen and (min-width:700px){
+@media screen and (min-width:500px){
+
     .presentation{
         flex-direction: row;
     }
@@ -114,6 +127,10 @@ a:link{
     .movies{
         align-items: start;
 
+
+    }
+    .info{
+        flex-wrap: wrap;
     }
 
     .inf_movie{
@@ -127,7 +144,9 @@ a:link{
 
     .tiltle_movie{
         flex: 1;
+
     }
+
 
 }
 @media screen and (min-width:1000px){

@@ -9,6 +9,9 @@ use Html\AppWebPage;
 try {
     $appWebPage = new AppWebPage();
     $appWebPage->appendCssUrl("css/Actors-details.css");
+    $appWebPage->appendContent(<<<HTML
+ <div class="accueil"><a class="bouton" href="/">Home</a></div>
+HTML);
     if (!(isset($_GET['actorId'])) || !ctype_digit($_GET['actorId'])) {
         throw new ParameterException("Paramètre incorrect");
     }
@@ -43,7 +46,7 @@ HTML);
     $appWebPage->appendContent("<div class='movies'>");
     foreach($tab as $elt) {
         $appWebPage->appendContent(<<<HTML
-        
+            
             <a class="movie" href="Movies-details.php?movieId={$elt->getId()}">
             <div class="poster">
                 <img class="photo" src="image.php?imageId={$elt->getPosterId()}">
@@ -59,7 +62,7 @@ HTML);
             </div>
             
             </a>  
-        
+       
 HTML);
     }
     $appWebPage->appendContent("</div>");
