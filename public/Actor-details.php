@@ -43,7 +43,7 @@ HTML);
     $appWebPage->appendContent("<div class='movies'>");
     foreach($tab as $elt) {
         $appWebPage->appendContent(<<<HTML
-        
+            
             <a class="movie" href="Movies-details.php?movieId={$elt->getId()}">
             <div class="poster">
                 <img class="photo" src="image.php?imageId={$elt->getPosterId()}">
@@ -59,7 +59,7 @@ HTML);
             </div>
             
             </a>  
-        
+       
 HTML);
     }
     $appWebPage->appendContent("</div>");
