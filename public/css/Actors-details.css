@@ -99,10 +99,32 @@ a:link{
 .avatarid{
     border-radius: 42px 42px 42px 42px;
 }
-/*
+
 @media screen and (min-width:700px){
     .presentation{
         flex-direction: row;
+    }
+    .movie{
+        flex-direction: row;
+        flex: 1;
+    }
+    .movies{
+
+        align-items: start;
+        flex-wrap: wrap;
+    }
+
+    .inf_movie{
+        display: flex;
+        flex-direction: row;
+        align-items: start;
+        justify-content: space-between;
+
+
+    }
+
+    .tiltle_movie{
+        flex: 1;
     }
 
 }
@@ -112,7 +134,7 @@ a:link{
         margin: auto;
     }
 }
-*/
+
 
 
 
