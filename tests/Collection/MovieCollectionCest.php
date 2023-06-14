@@ -1,6 +1,6 @@
 <?php
-namespace Tests\Movies\Livrable2\Collection;
-use Tests\Movies\Livrable2\_support\MoviesTester;
+namespace Tests\Movies\Movies\Livrable2\Collection;
+use Tests\Movies\Movies\Livrable2\_support\MoviesTester;
 
 class MovieCollectionCest
 {
